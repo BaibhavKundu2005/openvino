@@ -19,6 +19,8 @@ OutputVector translate_scatter_nd_op(const NodeContext& node) {
     auto updates = node.get_input(1);
     auto shape = node.get_input(2);
     auto complex_type_mark = as_type_ptr<ComplexTypeMark>(updates.get_node_shared_ptr());
+    // TensorFlow sums the updates that refer to the same index
+    const auto reduction = v15::ScatterNDUpdate::Reduction::SUM;
 
     if (complex_type_mark) {
         element::Type complex_part_type = complex_type_mark->get_complex_part_type();
@@ -30,7 +32,7 @@ OutputVector translate_scatter_nd_op(const NodeContext& node) {
         auto const_zero = create_same_type_const<int32_t>(updates, vector<int32_t>{0}, Shape{1});
         auto broadcast = make_shared<v3::Broadcast>(const_zero, new_shape);
 
-        auto complex_scatter_nd = make_shared<v3::ScatterNDUpdate>(broadcast, input_indices, updates);
+        auto complex_scatter_nd = make_shared<v15::ScatterNDUpdate>(broadcast, input_indices, updates, reduction);
 
         set_node_name(node.get_name(), complex_scatter_nd);
         auto complex_result = make_shared<ComplexTypeMark>(complex_scatter_nd, complex_part_type);
@@ -40,7 +42,7 @@ OutputVector translate_scatter_nd_op(const NodeContext& node) {
 
     auto input_data = create_same_type_const<int32_t>(updates, vector<int32_t>{0}, Shape{1});
     auto broadcast = make_shared<v3::Broadcast>(input_data, shape);
-    auto scatter_nd = make_shared<v3::ScatterNDUpdate>(broadcast, input_indices, updates);
+    auto scatter_nd = make_shared<v15::ScatterNDUpdate>(broadcast, input_indices, updates, reduction);
     set_node_name(node.get_name(), scatter_nd);
     return {scatter_nd};
 }

@@ -46,6 +46,8 @@ class TestTFScatterND(CommonTFLayerTest):
               [4.0, 4.0, 4.0, 4.0]]])),
         pytest.param(dict(x_shape=[2, 2], indices=[[0]], updates=[[5.0, 3.0]])),
         pytest.param(dict(x_shape=[2, 2], indices=[[1, 1]], updates=[5.0])),
+        pytest.param(dict(x_shape=[5], indices=[[1], [3], [1]], updates=[1.0, 2.0, 10.0]),
+                     marks=pytest.mark.precommit),
         dict(x_shape=[1], indices=[[0]], updates=[3.0]),
         dict(x_shape=[20], indices=[[0], [6], [9], [19], [13]],
              updates=[3.0, 7.0, -12.0, 4.0, -99.0]),
@@ -110,6 +112,7 @@ class TestTFScatterNDComplex(CommonTFLayerTest):
     test_data = [
         dict(x_shape=[8], indices=[[4], [3], [1], [7]], updates_shape=[4], indices_type=np.int32),
         dict(x_shape=[10], indices=[[0], [2], [4], [6], [8]], updates_shape=[5], indices_type=np.int64),
+        dict(x_shape=[5], indices=[[1], [3], [1]], updates_shape=[3], indices_type=np.int32),
         dict(x_shape=[5, 5], indices=[[0, 0], [1, 1], [2, 2], [3, 3]], updates_shape=[4], indices_type=np.int64),
         dict(x_shape=[3, 3, 3], indices=[[0, 0, 0], [1, 1, 1], [2, 2, 2]], updates_shape=[3], indices_type=np.int32),
     ]
