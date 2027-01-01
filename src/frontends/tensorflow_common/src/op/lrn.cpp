@@ -25,12 +25,8 @@ OutputVector translate_lrn_op(const NodeContext& node) {
     auto beta = static_cast<double>(node.get_attribute<float>("beta", 0.5));
 
     // adjust attribute values for opset LRN operation
-    size_t attr_size = 1;
-    if (depth_radius % 2 == 0) {
-        attr_size = static_cast<size_t>(depth_radius) * 2 + 1;
-    } else {
-        attr_size = static_cast<size_t>(depth_radius - 1) * 2 + 1;
-    }
+    // TensorFlow normalizes over the channel itself and depth_radius channels on each side
+    const auto attr_size = static_cast<size_t>(depth_radius) * 2 + 1;
     alpha *= static_cast<double>(attr_size);
 
     // currently, plugins fallback to the template to execute this operation

@@ -23,6 +23,8 @@ class TestLRN(CommonTFLayerTest):
     test_data_basic = [
         dict(input_shape=[2, 20, 30, 3], depth_radius=3, bias=0.2, alpha=4, beta=0.75),
         dict(input_shape=[1, 10, 30, 2], depth_radius=4, bias=1, alpha=3, beta=0.15),
+        dict(input_shape=[1, 3, 4, 16], depth_radius=1, bias=1, alpha=1, beta=0.5),
+        dict(input_shape=[1, 3, 4, 16], depth_radius=5, bias=1, alpha=1, beta=0.5),
     ]
 
     @pytest.mark.parametrize("params", test_data_basic)
